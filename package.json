@@ -1,0 +1,18 @@
+{
+  "name": "minecraft-bot-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A web dashboard for controlling a Mineflayer Java Edition test bot.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mineflayer": "^4.31.0",
+    "socket.io": "^4.8.1"
+  }
+}
