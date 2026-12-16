@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>Minecraft Bot Control</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div>
+        <p class="eyebrow">JAVA EDITION • MINEFLAYER</p>
+        <h1>Bot Control</h1>
+        <p class="sub">Your Minecraft test bot dashboard</p>
+      </div>
+      <div id="status" class="status offline"><span></span> OFFLINE</div>
+    </header>
+
+    <section class="panel auth-panel" id="authPanel">
+      <h2>Dashboard login</h2>
+      <p>Enter the password you set as <code>DASHBOARD_PASSWORD</code> in your server's <code>.env</code> file.</p>
+      <div class="field">
+        <label for="password">Dashboard password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Your private password">
+      </div>
+      <button id="loginBtn" class="primary">Unlock dashboard</button>
+      <p id="authError" class="error"></p>
+    </section>
+
+    <div id="app" hidden>
+      <section class="grid">
+        <div class="panel">
+          <div class="panel-head"><h2>Server connection</h2><span class="tag">OFFLINE AUTH</span></div>
+          <div class="fields">
+            <div class="field wide"><label for="host">Server address</label><input id="host" placeholder="example.aternos.me"></div>
+            <div class="field"><label for="port">Port</label><input id="port" type="number" min="1" max="65535" value="25565"></div>
+            <div class="field"><label for="username">Bot username</label><input id="username" maxlength="16" value="CyberTestBot"></div>
+            <div class="field wide"><label for="version">Minecraft version</label><input id="version" value="auto" placeholder="auto or exact version"></div>
+          </div>
+          <label class="check"><input id="reconnect" type="checkbox" checked> Automatically reconnect after disconnect</label>
+          <div class="actions">
+            <button id="connectBtn" class="primary">Join server</button>
+            <button id="disconnectBtn" class="danger">Leave server</button>
+            <button id="reconnectBtn" class="ghost">Reconnect</button>
+          </div>
+          <p class="hint">Only use this on servers you own or have permission to test. The server must allow offline-mode players for offline authentication to work.</p>
+        </div>
+
+        <div class="panel">
+          <h2>Bot status</h2>
+          <div class="stats">
+            <div class="stat"><span>Health</span><strong id="health">—</strong></div>
+            <div class="stat"><span>Food</span><strong id="food">—</strong></div>
+            <div class="stat"><span>Dimension</span><strong id="dimension">—</strong></div>
+            <div class="stat"><span>Position</span><strong id="position">—</strong></div>
+          </div>
+          <div class="serverline"><span>Connected to</span><strong id="serverName">Not connected</strong></div>
+          <div class="serverline"><span>Last event</span><strong id="lastEvent">Waiting for login</strong></div>
+        </div>
+      </section>
+
+      <section class="grid lower">
+        <div class="panel">
+          <h2>Send chat message</h2>
+          <form id="chatForm" class="chat-form">
+            <input id="chatMessage" maxlength="200" placeholder="Type a message..." autocomplete="off">
+            <button class="primary" type="submit">Send</button>
+          </form>
+          <p class="hint">Messages are sent as the bot in Minecraft chat.</p>
+          <div id="chatLog" class="chat-log"><p class="muted">No chat messages yet.</p></div>
+        </div>
+        <div class="panel">
+          <h2>Activity log</h2>
+          <div id="logs" class="logs"><p class="muted">Waiting for bot activity...</p></div>
+        </div>
+      </section>
+      <footer>Keep this dashboard private. Anyone with the dashboard password can control the bot.</footer>
+    </div>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
